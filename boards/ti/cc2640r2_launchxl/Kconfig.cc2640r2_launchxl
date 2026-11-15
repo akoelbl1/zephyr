@@ -1,0 +1,7 @@
+# TI CC2640R2 LaunchXL board
+
+# Copyright (c) 2025 Andreas Kölbl
+# SPDX-License-Identifier: Apache-2.0
+
+config BOARD_CC2640R2F_LAUNCHXL
+	select SOC_CC26X0

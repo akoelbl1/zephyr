@@ -1,0 +1,37 @@
+/*
+ * Copyright (c) 2025 Andreas Kölbl
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/dts-v1/;
+
+#include <ti/cc26x0.dtsi>
+#include "../common/launchxl.dtsi"
+#include "../common/launchxl-flash.dtsi"
+#include "cc2640r2_launchxl-pinctrl.dtsi"
+
+/ {
+	model = "TI CC2640r2 LaunchXL";
+	compatible = "ti,launchxl-cc26x0r2";
+
+	chosen {
+		/delete-property/ zephyr,ieee802154;
+	};
+};
+
+&radio {
+	status = "disabled";
+};
+
+&ieee802154 {
+	status = "disabled";
+};
+
+&ieee802154g {
+	status = "disabled";
+};
+
+&adc0 {
+	status = "okay";
+};

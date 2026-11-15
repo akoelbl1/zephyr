@@ -1,0 +1,17 @@
+identifier: cc2640r2_launchxl
+name: TI SimpleLink CC2640R2F LaunchPad
+type: mcu
+arch: arm
+ram: 20
+flash: 128
+toolchain:
+  - zephyr
+  - gnuarmemb
+supported:
+  - gpio
+  - i2c
+  - spi
+  - watchdog
+  - adc
+  - hwinfo
+vendor: ti

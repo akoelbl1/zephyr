@@ -1,0 +1,6 @@
+board:
+  name: cc2640r2_launchxl
+  full_name: CC2640R2 LaunchXL
+  vendor: ti
+  socs:
+  - name: cc26X0

@@ -172,7 +172,7 @@ You can debug an application in the usual way.  Here is an example for the
 Bootloader
 ==========
 
-The ROM bootloader on CC13x2 and CC26x2 devices is enabled by default. The
+The ROM bootloader on CC26xx devices is enabled by default. The
 bootloader will start if there is no valid application image in flash or the
 so-called backdoor is enabled (via option
 :kconfig:option:`CONFIG_CC13X2_CC26X2_BOOTLOADER_BACKDOOR_ENABLE`) and BTN-1 is held
