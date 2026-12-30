@@ -13,6 +13,8 @@
 #include <zephyr/sys/printk.h>
 #include <zephyr/sys/byteorder.h>
 #include <zephyr/kernel.h>
+#include <zephyr/sys/reboot.h>
+#include <zephyr/drivers/pm_cpu_ops.h>
 
 #include <zephyr/settings/settings.h>
 
@@ -46,6 +48,8 @@ static const struct bt_uuid_128 vnd_auth_uuid = BT_UUID_INIT_128(
 static uint8_t vnd_value[VND_MAX_LEN + 1] = { 'V', 'e', 'n', 'd', 'o', 'r'};
 static uint8_t vnd_auth_value[VND_MAX_LEN + 1] = { 'V', 'e', 'n', 'd', 'o', 'r'};
 static uint8_t vnd_wwr_value[VND_MAX_LEN + 1] = { 'V', 'e', 'n', 'd', 'o', 'r' };
+
+extern void sys_arch_reboot(int type);
 
 static ssize_t read_vnd(struct bt_conn *conn, const struct bt_gatt_attr *attr,
 			void *buf, uint16_t len, uint16_t offset)
@@ -218,7 +222,13 @@ static void connected(struct bt_conn *conn, uint8_t err)
 
 static void disconnected(struct bt_conn *conn, uint8_t reason)
 {
-	printk("Disconnected, reason 0x%02x %s\n", reason, bt_hci_err_to_str(reason));
+	printk("Disconnected, reason 0x%02x %s, resetting\n", reason, bt_hci_err_to_str(reason));
+    for (int i = 5; i > 0; i--)
+    {
+        printf("%d", i);
+        k_sleep(K_SECONDS(1));
+    }
+ 	sys_arch_reboot(SYS_REBOOT_WARM);
 }
 
 static void alert_stop(void)
