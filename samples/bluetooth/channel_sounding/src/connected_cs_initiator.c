@@ -301,9 +301,39 @@ BT_CONN_CB_DEFINE(conn_cb) = {
 	.le_cs_subevent_data_available = subevent_result_cb,
 };
 
+static inline void forever() {k_sleep(K_SECONDS(1));printk("for fever...\n");}
 int main(void)
 {
 	int err;
+
+    {
+    const struct device *disp = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));
+    if (!device_is_ready(disp)) {
+        return 0;
+    }
+
+    struct display_capabilities caps;
+    display_get_capabilities(disp, &caps);
+
+    /* 240x16 strip buffer (RGB565) to stay comfortably within CC2745 SRAM */
+    const uint16_t strip_h = 16;
+    uint16_t buf[240 * 16];
+    for (size_t i = 0; i < ARRAY_SIZE(buf); ++i) {
+        buf[i] = 0xF800; /* Adjust endianness per caps.current_pixel_format */
+    }
+
+    struct display_buffer_descriptor desc = {
+        .buf_size = sizeof(buf),
+        .width = caps.x_resolution,
+        .height = strip_h,
+        .pitch = caps.x_resolution,
+    };
+
+    for (uint16_t y = 0; y < caps.y_resolution; y += strip_h) {
+        display_write(disp, 0, y, &desc, buf);
+    }
+
+    display_blanking_off(disp);
 
 	printk("Starting Channel Sounding Demo\n");
 
@@ -313,6 +343,8 @@ int main(void)
 		printk("Bluetooth init failed (err %d)\n", err);
 		return 0;
 	}
+
+    //while(1) { forever(); }
 
 	err = bt_gatt_service_register(&step_data_gatt_service);
 	if (err) {

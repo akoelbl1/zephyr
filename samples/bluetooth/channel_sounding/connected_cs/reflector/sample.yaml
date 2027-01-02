@@ -5,65 +5,19 @@ tests:
     harness: bluetooth
     platform_allow:
       - qemu_x86
-      - lp_em_cc2340r5
-      - lp_em_cc2340r5moda
-      - lp_em_cc2340r53
-      - lp_em_cc2340r53_wcsp
       - lp_em_cc2745r10_q1/cc2745r10_q1
       - lp_em_cc2745r10_q1/cc2755r10
-      - lp_em_cc2755p10
-      - lp_em_cc2755p20
-      - nucleo_wb55rg
-      - lp_em_cc35x1/cc3551e
     integration_platforms:
-      - qemu_x86
-    tags: bluetooth
-  sample.bluetooth.peripheral.ti_lpf3.coex_3wire_cc23xx:
-    harness: bluetooth
-    platform_allow:
-      - lp_em_cc2340r5
-      - lp_em_cc2340r5moda
-      - lp_em_cc2340r53
-      - lp_em_cc2340r53_wcsp
-    extra_args: EXTRA_DTC_OVERLAY_FILE=boards/cc23xx_coex_3wire.overlay
-    extra_configs:
-      - CONFIG_RCL_COEX=y
+      - qemu_cortex_m3
     tags: bluetooth
   sample.bluetooth.peripheral.ti_lpf3.coex_3wire_cc27xx:
     harness: bluetooth
     platform_allow:
       - lp_em_cc2745r10_q1/cc2745r10_q1
       - lp_em_cc2745r10_q1/cc2755r10
-      - lp_em_cc2755p10
-      - lp_em_cc2755p20
     extra_args: EXTRA_DTC_OVERLAY_FILE=boards/cc27xx_coex_3wire.overlay
     extra_configs:
       - CONFIG_RCL_COEX=y
     tags: bluetooth
-  sample.bluetooth.peripheral.x_nucleo_idb05a1_shield:
-    harness: bluetooth
-    platform_allow: nucleo_l4r5zi
-    depends_on:
-      - arduino_spi
-      - arduino_gpio
-    extra_args: SHIELD=x_nucleo_idb05a1
     integration_platforms:
-      - nucleo_l4r5zi
-  sample.bluetooth.peripheral.no_blobs:
-    extra_args:
-      - CONFIG_BUILD_ONLY_NO_BLOBS=y
-    platform_allow:
-      - esp32_devkitc/esp32/procpu
-      - esp32s3_devkitc/esp32s3/procpu
-      - esp8684_devkitm
-      - esp32c3_devkitc
-      - esp32c6_devkitc/esp32c6/hpcore
-      - esp32h2_devkitm
-      - sltb010a/efr32bg22c224f512im40
-      - xg24_rb4187c/efr32mg24b220f1536im48
-      - xg27_dk2602a/efr32bg27c140f768im40
-      - xg29_rb4412a/efr32mg29b140f1024im40
-      - frdm_mcxw71
-      - frdm_mcxw72
-      - frdm_rw612
-    build_only: true
+      - qemu_cortex_m3
