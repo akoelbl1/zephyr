@@ -54,13 +54,8 @@ static void inline insert_addr(bt_addr_le_t *addr)
     printk("%d: %s ", (int)rssid_known, addr_str);
     if (rssid_known == 0)
     {
-        //memcpy((char *)&addr_list[rssid_known++], addr->a.val, BT_ADDR_SIZE);
         addr_list[rssid_known++] = addr_to_ull_le(addr->a.val);
         printk("inserted %llu on position %" PRIu8 " with origin value %s\n", addr_list[rssid_known-1], rssid_known-1, addr_str);
-        //memcpy(addr->a.val, (char *)&addr_list[rssid_known], BT_ADDR_SIZE);
-        ull_to_addr_le(addr_list[rssid_known], addr->a.val);
-        bt_addr_le_to_str(addr, addr_str, sizeof(addr_str));
-        printk("back conversion doesn't change %s\n", addr_str);
     }
     else
     {
@@ -102,10 +97,8 @@ static bool inline in_addr_list(bt_addr_le_t *addr)
     for (int i = 0; i < rssid_known; i++)
     {
         tmp = addr_to_ull_le(addr->a.val);
-        memcpy((char *)&tmp, addr->a.val, BT_ADDR_SIZE);
         if (addr_list[i] == tmp)
             return true;
-//        printk("to insert %llu is not %llu\n", tmp, addr_list[i]);
     }
     return false;
 }

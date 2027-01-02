@@ -10,6 +10,7 @@
 #include <zephyr/bluetooth/cs.h>
 #include <zephyr/bluetooth/att.h>
 #include <zephyr/bluetooth/gatt.h>
+#include <zephyr/drivers/display.h>
 #include "distance_estimation.h"
 #include "common.h"
 
@@ -306,7 +307,6 @@ int main(void)
 {
 	int err;
 
-    {
     const struct device *disp = DEVICE_DT_GET(DT_CHOSEN(zephyr_display));
     if (!device_is_ready(disp)) {
         return 0;
